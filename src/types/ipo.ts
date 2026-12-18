@@ -34,6 +34,7 @@ export interface IpoDates {
 
 export interface IpoRecord {
   id: string;
+  slug?: string;
   name: string;
   category: IpoCategory;
   status: IpoStatus;
@@ -45,7 +46,9 @@ export interface IpoRecord {
   dates?: IpoDates;
   ipoSize?: string;
   peRatio?: number;
-  chittorgarhUrl?: string;
+  registrarName?: string;
+  allotmentUrl?: string;
+  rhpUrl?: string;
   gmpUpdatedLabel?: string;
   source: DataSource;
   lastUpdated: string;

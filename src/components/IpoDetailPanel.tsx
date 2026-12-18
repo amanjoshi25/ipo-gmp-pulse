@@ -144,14 +144,25 @@ export function IpoDetailPanel({
             <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
               {ipo.status}
             </span>
-            {ipo.chittorgarhUrl ? (
+            {ipo.allotmentUrl ? (
               <a
-                href={ipo.chittorgarhUrl}
+                href={ipo.allotmentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
+              >
+                Check Allotment{ipo.registrarName ? ` (${ipo.registrarName})` : ''}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            ) : null}
+            {ipo.rhpUrl ? (
+              <a
+                href={ipo.rhpUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-indigo-600 transition hover:bg-indigo-50"
               >
-                Chittorgarh
+                Official RHP
                 <ExternalLink className="h-3 w-3" />
               </a>
             ) : null}

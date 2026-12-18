@@ -136,6 +136,7 @@ export function IpoFormModal({
 
       const record: IpoRecord = {
         id: editingIpo?.id ?? `${baseSlug || 'ipo'}-${Date.now().toString(36)}`,
+        slug: editingIpo?.slug ?? (baseSlug || `ipo-${Date.now().toString(36)}`),
         name: form.name.trim(),
         category: form.category,
         status: form.status,
@@ -153,7 +154,9 @@ export function IpoFormModal({
         dates: editingIpo?.dates,
         ipoSize: editingIpo?.ipoSize,
         peRatio: editingIpo?.peRatio,
-        chittorgarhUrl: editingIpo?.chittorgarhUrl,
+        registrarName: editingIpo?.registrarName,
+        allotmentUrl: editingIpo?.allotmentUrl,
+        rhpUrl: editingIpo?.rhpUrl,
         gmpUpdatedLabel: editingIpo?.gmpUpdatedLabel,
         source: editingIpo?.source ?? 'manual',
         lastUpdated: now,
