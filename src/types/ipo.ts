@@ -56,6 +56,19 @@ export interface IpoRecord {
   isSample?: boolean;
 }
 
+export interface RecentListingRecord {
+  id: string;
+  name: string;
+  category: IpoCategory;
+  issuePrice: number;
+  listingDate?: string;
+  expectedGmp: number;
+  expectedGainPct: number;
+  actualListingPrice: number;
+  actualGainPct: number;
+  subscriptionTotal?: number;
+}
+
 export type StorageMode = 'local' | 'firebase';
 
 export interface LiveSyncResult {
@@ -63,4 +76,5 @@ export interface LiveSyncResult {
   activeCount: number;
   removedListedNames: string[];
   records: IpoRecord[];
+  recentListings?: RecentListingRecord[];
 }

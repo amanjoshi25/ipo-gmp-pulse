@@ -1,9 +1,14 @@
 import type { IpoRepository } from '@/services/storage/IpoRepository';
-import type { IpoRecord, LiveSyncResult } from '@/types/ipo';
+import type {
+  IpoRecord,
+  LiveSyncResult,
+  RecentListingRecord,
+} from '@/types/ipo';
 
 const LAST_SYNC_SLOT_KEY = 'gmp_live_last_sync_slot_v1';
 const LAST_SYNC_AT_KEY = 'gmp_live_last_sync_at_v1';
 const LAST_REMOVED_COUNT_KEY = 'gmp_live_last_removed_count_v1';
+const RECENT_LISTINGS_KEY = 'gmp_live_recent_listings_v1';
 
 export interface IstScheduleInfo {
   currentSlotKey: string;
@@ -100,6 +105,37 @@ export function getSavedSyncMeta(): {
   };
 }
 
+export function getSavedRecentListings(): RecentListingRecord[] {
+  const raw = localStorage.getItem(RECENT_LISTINGS_KEY);
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as RecentListingRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchCachedRecentListings(): Promise<
+  RecentListingRecord[]
+> {
+  try {
+    const res = await fetch('/data/live-ipos.json', { cache: 'no-store' });
+    if (!res.ok) return getSavedRecentListings();
+    const data = (await res.json()) as Partial<LiveSyncResult>;
+    if (Array.isArray(data.recentListings)) {
+      localStorage.setItem(
+        RECENT_LISTINGS_KEY,
+        JSON.stringify(data.recentListings),
+      );
+      return data.recentListings;
+    }
+  } catch {
+    // Fallback to local cache
+  }
+  return getSavedRecentListings();
+}
+
 function mergeStaticSnapshot(
   snapshot: LiveSyncResult,
   existingRecords: IpoRecord[],
@@ -156,6 +192,7 @@ function mergeStaticSnapshot(
     activeCount: mergedScraped.length,
     removedListedNames,
     records: [...mergedScraped, ...preservedManual],
+    recentListings: snapshot.recentListings,
   };
 }
 
@@ -190,7 +227,7 @@ async function fetchLiveSyncPayload(
 
 /**
  * Syncs repository with live Upcoming/Open/Closed IPOs & GMP, removes Listed scraped IPOs,
- * and records the active 10:00 AM / 6:00 PM IST sync slot.
+ * caches the recent listings scorecard, and records the active 10:00 AM / 6:00 PM IST slot.
  */
 export async function syncRepositoryWithLiveFeed(
   repo: IpoRepository,
@@ -215,7 +252,6 @@ export async function syncRepositoryWithLiveFeed(
   const result = await fetchLiveSyncPayload(existing);
   const keepIds = new Set(result.records.map((r) => r.id));
 
-  // Remove any previously stored sample or listed scraped IPOs
   for (const prev of existing) {
     if (!keepIds.has(prev.id)) {
       await repo.delete(prev.id);
@@ -232,6 +268,12 @@ export async function syncRepositoryWithLiveFeed(
     LAST_REMOVED_COUNT_KEY,
     String(result.removedListedNames.length),
   );
+  if (Array.isArray(result.recentListings)) {
+    localStorage.setItem(
+      RECENT_LISTINGS_KEY,
+      JSON.stringify(result.recentListings),
+    );
+  }
 
   return { skipped: false, result };
 }

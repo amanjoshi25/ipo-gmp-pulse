@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { IpoRecord, StorageMode } from '@/types/ipo';
+import type { IpoRecord, RecentListingRecord, StorageMode } from '@/types/ipo';
 
 export interface BannerNotice {
   type: 'success' | 'error';
@@ -8,6 +8,7 @@ export interface BannerNotice {
 
 export interface IpoContextValue {
   ipos: IpoRecord[];
+  recentListings: RecentListingRecord[];
   loading: boolean;
   syncing: boolean;
   lastSyncAt: string | null;

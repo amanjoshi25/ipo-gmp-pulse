@@ -1,4 +1,4 @@
-import type { IpoValuation } from '@/types/ipo';
+import type { IpoRecord, IpoValuation } from '@/types/ipo';
 
 export type ValuationLabel =
   | 'Discount to Peers'
@@ -25,6 +25,11 @@ export interface ScenarioPreview {
   gmp: number;
   metrics: IpoMetrics;
 }
+
+export type UrgencyBadgeKind =
+  | 'closing_today'
+  | 'allotment_today'
+  | 'listing_today';
 
 /**
  * Computes listing price, expected gain %, profit per lot, and minimum investment
@@ -123,7 +128,35 @@ export function buildScenarioPreviews(
   ];
 }
 
-export function formatInr(value: number, options?: { signed?: boolean; decimals?: number }): string {
+export function getTodayIstDateString(date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+}
+
+export function getUrgencyBadge(
+  ipo: Pick<IpoRecord, 'status' | 'dates'>,
+  todayIst = getTodayIstDateString(),
+): UrgencyBadgeKind | null {
+  if (ipo.status === 'Open' && ipo.dates?.closeDate === todayIst) {
+    return 'closing_today';
+  }
+  if (ipo.status === 'Closed' && ipo.dates?.allotmentDate === todayIst) {
+    return 'allotment_today';
+  }
+  if (ipo.status === 'Closed' && ipo.dates?.listingDate === todayIst) {
+    return 'listing_today';
+  }
+  return null;
+}
+
+export function formatInr(
+  value: number,
+  options?: { signed?: boolean; decimals?: number },
+): string {
   const decimals = options?.decimals ?? 0;
   const abs = Math.abs(value);
   const formatted = new Intl.NumberFormat('en-IN', {
@@ -136,7 +169,10 @@ export function formatInr(value: number, options?: { signed?: boolean; decimals?
   return `₹${formatted}`;
 }
 
-export function formatPct(value: number, options?: { signed?: boolean; decimals?: number }): string {
+export function formatPct(
+  value: number,
+  options?: { signed?: boolean; decimals?: number },
+): string {
   const decimals = options?.decimals ?? 2;
   const fixed = Math.abs(value).toFixed(decimals);
   if (value < 0) return `-${fixed}%`;

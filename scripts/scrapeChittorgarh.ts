@@ -4,9 +4,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { IpoRecord, LiveSyncResult } from '../src/types/ipo.ts';
 import { syncLiveIposFromSources } from './liveIpoScraper.ts';
+import { writeSeoFiles } from './seoAssets.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const CACHE_PATH = path.resolve(__dirname, '../public/data/live-ipos.json');
+const PUBLIC_DIR = path.resolve(__dirname, '../public');
+const CACHE_PATH = path.join(PUBLIC_DIR, 'data/live-ipos.json');
 
 async function readExistingCache(): Promise<IpoRecord[]> {
   try {
@@ -25,16 +27,17 @@ async function main(): Promise<void> {
 
   await mkdir(path.dirname(CACHE_PATH), { recursive: true });
   await writeFile(CACHE_PATH, JSON.stringify(result, null, 2), 'utf8');
+  await writeSeoFiles(PUBLIC_DIR, result.records);
 
   console.log(
     `[scrapeChittorgarh] Synced ${result.activeCount} active IPOs -> ${CACHE_PATH}`,
   );
   console.log(
+    `[scrapeChittorgarh] Updated ${result.recentListings?.length ?? 0} recent listing scorecard entries & sitemap.xml.`,
+  );
+  console.log(
     `[scrapeChittorgarh] Auto-excluded ${result.removedListedNames.length} Listed IPO(s).`,
   );
-
-  // TODO(Phase 2 Firestore Admin): Upsert `result.records` to Firestore `ipos` collection
-  // and delete any Listed docs when FIREBASE_SERVICE_ACCOUNT_JSON is configured.
 }
 
 main().catch((err) => {

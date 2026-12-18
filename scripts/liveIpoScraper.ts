@@ -6,6 +6,7 @@ import type {
   IpoStatus,
   IpoSubscription,
   LiveSyncResult,
+  RecentListingRecord,
 } from '../src/types/ipo.ts';
 
 const INVESTORGAIN_LIVE_URL =
@@ -37,6 +38,7 @@ const REGISTRAR_PATTERNS: Array<{ test: RegExp; name: string }> = [
 ];
 
 interface RawInvestorGainRow {
+  Name?: string;
   '~id'?: number;
   '~ipo_name'?: string;
   '~ipo_status1'?: string;
@@ -379,19 +381,55 @@ export async function syncLiveIposFromSources(
   const activeRows: RawInvestorGainRow[] = [];
   const listedNames = new Set<string>();
   const listedIds = new Set<string>();
+  const recentListings: RecentListingRecord[] = [];
 
   for (const row of rawRows) {
     const name = (row['~ipo_name'] ?? '').trim();
     if (!name) continue;
     const status = mapStatus(row['~ipo_status1']);
-    const id = `live-${slugify(name)}`;
+    const slug = slugify(name);
+    const id = `live-${slug}`;
     if (status === 'Listed') {
       listedNames.add(normalizeName(name));
       listedIds.add(id);
+
+      const issuePrice = parseNumber(row['Price (₹)']) ?? 0;
+      const gmpPct = parseNumber(row['~gmp_percent_calc']) ?? 0;
+      const listMatch = (row.Name ?? '').match(
+        /L@([0-9.,]+)\s*\(([-+]?[0-9.]+)%\)/i,
+      );
+      if (issuePrice > 0 && listMatch) {
+        const actualListingPrice = Number.parseFloat(
+          listMatch[1].replace(/,/g, ''),
+        );
+        const actualGainPct = Number.parseFloat(listMatch[2]);
+        if (
+          Number.isFinite(actualListingPrice) &&
+          Number.isFinite(actualGainPct)
+        ) {
+          recentListings.push({
+            id,
+            name,
+            category: mapCategory(row['~ipo_category1']),
+            issuePrice,
+            listingDate: row['~Str_Listing'] || undefined,
+            expectedGmp: Math.round(((issuePrice * gmpPct) / 100) * 2) / 2,
+            expectedGainPct: gmpPct,
+            actualListingPrice,
+            actualGainPct,
+            subscriptionTotal: parseNumber(row.Sub),
+          });
+        }
+      }
     } else {
       activeRows.push(row);
     }
   }
+
+  recentListings.sort((a, b) =>
+    (b.listingDate ?? '').localeCompare(a.listingDate ?? ''),
+  );
+  const topRecentListings = recentListings.slice(0, 10);
 
   const enrichments = await runInBatches(activeRows, 6, async (row) => {
     const name = (row['~ipo_name'] ?? '').trim();
@@ -535,5 +573,6 @@ export async function syncLiveIposFromSources(
     activeCount: syncedRecords.length,
     removedListedNames,
     records: [...syncedRecords, ...preservedManual],
+    recentListings: topRecentListings,
   };
 }
