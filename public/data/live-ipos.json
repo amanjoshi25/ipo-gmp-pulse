@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-18T14:21:59.782Z",
+  "syncedAt": "2026-12-18T20:36:13.552Z",
   "activeCount": 22,
   "removedListedNames": [
     "Govindah Nutrition",
@@ -24,6 +24,7 @@
   "records": [
     {
       "id": "live-transline-technologies",
+      "slug": "transline-technologies",
       "name": "Transline Technologies",
       "category": "Mainboard",
       "status": "Upcoming",
@@ -40,10 +41,11 @@
         "allotmentDate": "2026-12-31",
         "listingDate": "2027-01-04"
       },
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "gmpUpdatedLabel": "18-Dec 5:55",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -54,11 +56,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 8,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 8,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-maharaja-polyfab",
+      "slug": "maharaja-polyfab",
       "name": "Maharaja Polyfab",
       "category": "SME",
       "status": "Upcoming",
@@ -78,10 +86,11 @@
       },
       "ipoSize": "₹47.47 Cr",
       "peRatio": 11.28,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
-      "gmpUpdatedLabel": "18-Dec 19:34",
+      "registrarName": "Purva Sharegistry",
+      "allotmentUrl": "https://www.purvashare.com/investor-service/ipo-query",
+      "gmpUpdatedLabel": "18-Dec 23:30",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -92,11 +101,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-krishna-buildspace",
+      "slug": "krishna-buildspace",
       "name": "Krishna Buildspace",
       "category": "Mainboard",
       "status": "Upcoming",
@@ -116,10 +131,12 @@
       },
       "ipoSize": "₹134.64 Cr",
       "peRatio": 16.5,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/krishna-buildspace-limited-rhp_106295.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -130,17 +147,23 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 7,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 7,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-sagar-defence-engineering",
+      "slug": "sagar-defence-engineering",
       "name": "Sagar Defence Engineering",
       "category": "Mainboard",
       "status": "Upcoming",
       "issuePrice": 98,
       "lotSize": 153,
-      "currentGmp": 9,
+      "currentGmp": 7.5,
       "valuation": {
         "bookValue": 3.17,
         "postIssuePB": 31.21,
@@ -154,10 +177,12 @@
       },
       "ipoSize": "₹3409.29 Cr",
       "peRatio": 233.33,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sagar-defence-engineering-limite-rhp_106311.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -173,11 +198,17 @@
           "timestamp": "2026-12-18T14:21:59.782Z",
           "gmp": 9,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 7.5,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-supreet-chemicals",
+      "slug": "supreet-chemicals",
       "name": "Supreet Chemicals",
       "category": "Mainboard",
       "status": "Upcoming",
@@ -197,10 +228,12 @@
       },
       "ipoSize": "₹400.00 Cr",
       "peRatio": 17.19,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-rhp_106294.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -211,11 +244,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 7.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 7.5,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-ecofuel-systems-india",
+      "slug": "ecofuel-systems-india",
       "name": "Ecofuel Systems India",
       "category": "SME",
       "status": "Upcoming",
@@ -235,10 +274,11 @@
       },
       "ipoSize": "₹64.83 Cr",
       "peRatio": 13.76,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/ecofuel-systems-india-ipo/2060/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "Skyline Financial Services",
+      "allotmentUrl": "https://www.skylinerta.com/ipo.php",
+      "gmpUpdatedLabel": "18-Dec 23:33",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -249,11 +289,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-neptune-holidays",
+      "slug": "neptune-holidays",
       "name": "Neptune Holidays",
       "category": "SME",
       "status": "Upcoming",
@@ -273,10 +319,11 @@
       },
       "ipoSize": "₹33.18 Cr",
       "peRatio": 93.51,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/neptune-holidays-ipo/2044/",
-      "gmpUpdatedLabel": "18-Dec 19:36",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "gmpUpdatedLabel": "18-Dec 23:29",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -287,11 +334,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-apar-advertisers",
+      "slug": "apar-advertisers",
       "name": "Apar Advertisers",
       "category": "SME",
       "status": "Open",
@@ -304,6 +357,9 @@
         "roe": 13.25
       },
       "subscription": {
+        "qib": 1.68,
+        "nii": 1.67,
+        "retail": 1.67,
         "total": 1.67
       },
       "dates": {
@@ -314,10 +370,12 @@
       },
       "ipoSize": "₹18.80 Cr",
       "peRatio": 7.46,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/apar-advertisers-ipo/3196/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "rhpUrl": "https://www.bseindia.com/downloads/ipo/RHPANDGID_171220262003.zip",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -328,11 +386,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 2.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 2.5,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-ndr-invit-trust-invit",
+      "slug": "ndr-invit-trust-invit",
       "name": "NDR InvIT Trust InvIT",
       "category": "Mainboard",
       "status": "Open",
@@ -341,7 +405,9 @@
       "currentGmp": 0,
       "valuation": {},
       "subscription": {
-        "total": 0.01
+        "qib": 0,
+        "nii": 0.1,
+        "total": 0.05
       },
       "dates": {
         "openDate": "2026-12-18",
@@ -350,10 +416,11 @@
         "listingDate": "2026-12-31"
       },
       "ipoSize": "₹750.00 Cr",
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/ndr-invit-trust-invit/3236/",
-      "gmpUpdatedLabel": "18-Dec 19:33",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -364,11 +431,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-anjali-labtech",
+      "slug": "anjali-labtech",
       "name": "Anjali Labtech",
       "category": "Mainboard",
       "status": "Open",
@@ -381,6 +454,9 @@
         "roe": 13.92
       },
       "subscription": {
+        "qib": 0.01,
+        "nii": 7.12,
+        "retail": 3.12,
         "total": 3.09
       },
       "dates": {
@@ -391,10 +467,12 @@
       },
       "ipoSize": "₹1100.00 Cr",
       "peRatio": 40.25,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/anjali-labtech-limited-rhp_106285.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -405,11 +483,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 275,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 275,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-carlsberg-india",
+      "slug": "carlsberg-india",
       "name": "Carlsberg India",
       "category": "Mainboard",
       "status": "Open",
@@ -422,6 +506,9 @@
         "roe": 12.95
       },
       "subscription": {
+        "qib": 0.28,
+        "nii": 5.44,
+        "retail": 2.15,
         "total": 2.32
       },
       "dates": {
@@ -432,10 +519,12 @@
       },
       "ipoSize": "₹3672.80 Cr",
       "peRatio": 45.8,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/carlsberg-india-limited-rhp_106262.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -451,11 +540,17 @@
           "timestamp": "2026-12-18T14:21:59.782Z",
           "gmp": 90,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 90,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-hotel-polo-towers",
+      "slug": "hotel-polo-towers",
       "name": "Hotel Polo Towers",
       "category": "Mainboard",
       "status": "Open",
@@ -467,6 +562,9 @@
         "postIssuePB": 11.88
       },
       "subscription": {
+        "qib": 0,
+        "nii": 0.25,
+        "retail": 0.07,
         "total": 0.09
       },
       "dates": {
@@ -477,10 +575,12 @@
       },
       "ipoSize": "₹418.00 Cr",
       "peRatio": 71.66,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
-      "gmpUpdatedLabel": "18-Dec 19:30",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/hotel-polo-towers-limited-rhp_106258.html",
+      "gmpUpdatedLabel": "18-Dec 23:29",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -491,23 +591,32 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-harit-industries",
+      "slug": "harit-industries",
       "name": "Harit Industries",
       "category": "SME",
       "status": "Open",
       "issuePrice": 120,
       "lotSize": 1200,
-      "currentGmp": 3,
+      "currentGmp": 1,
       "valuation": {
         "bookValue": 47.45,
         "postIssuePB": 2.53,
         "roe": 10.01
       },
       "subscription": {
+        "qib": 19,
+        "nii": 5.3,
+        "retail": 0.15,
         "total": 1.63
       },
       "dates": {
@@ -518,10 +627,12 @@
       },
       "ipoSize": "₹70.00 Cr",
       "peRatio": 12.62,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_HARITIND.zip",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -532,11 +643,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 3,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 1,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-ujin-pharma",
+      "slug": "ujin-pharma",
       "name": "Ujin Pharma",
       "category": "Mainboard",
       "status": "Open",
@@ -549,6 +666,9 @@
         "roe": 14.72
       },
       "subscription": {
+        "qib": 2.76,
+        "nii": 1.86,
+        "retail": 0.46,
         "total": 1.42
       },
       "dates": {
@@ -559,10 +679,12 @@
       },
       "ipoSize": "₹293.02 Cr",
       "peRatio": 21.92,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "KFin Technologies",
+      "allotmentUrl": "https://ipostatus.kfintech.com/",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/ujin-pharma-limited-rhp_106261.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -573,11 +695,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 5.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 5.5,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-appl-containers",
+      "slug": "appl-containers",
       "name": "Appl Containers",
       "category": "Mainboard",
       "status": "Open",
@@ -590,6 +718,9 @@
         "roe": 3.5
       },
       "subscription": {
+        "qib": 10.71,
+        "nii": 0.71,
+        "retail": 1.04,
         "total": 3.73
       },
       "dates": {
@@ -600,10 +731,12 @@
       },
       "ipoSize": "₹306.72 Cr",
       "peRatio": 71.47,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-rhp_106220.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -614,11 +747,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 24,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 24,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-sillverton-industries",
+      "slug": "sillverton-industries",
       "name": "Sillverton Industries",
       "category": "Mainboard",
       "status": "Closed",
@@ -631,6 +770,9 @@
         "roe": 12.33
       },
       "subscription": {
+        "qib": 3.23,
+        "nii": 16.75,
+        "retail": 6.3,
         "total": 7.66
       },
       "dates": {
@@ -641,10 +783,12 @@
       },
       "ipoSize": "₹425.00 Cr",
       "peRatio": 17.39,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sillverton-industries-limited-rhp_106247.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -655,11 +799,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 2,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 2,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-svatantra-microfin",
+      "slug": "svatantra-microfin",
       "name": "Svatantra Microfin",
       "category": "Mainboard",
       "status": "Closed",
@@ -674,9 +824,9 @@
         "gnpa": 1.42
       },
       "subscription": {
-        "qib": 0,
-        "nii": 0,
-        "retail": 0,
+        "qib": 5.36,
+        "nii": 1.68,
+        "retail": 1.14,
         "total": 2.45
       },
       "dates": {
@@ -687,10 +837,12 @@
       },
       "ipoSize": "₹2115.00 Cr",
       "peRatio": 13.6,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/svatantra-microfin-limited-rhp_106218.html",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-15T08:30:13.741Z",
@@ -721,17 +873,23 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 1.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 1.5,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-meta-tech-ventures",
+      "slug": "meta-tech-ventures",
       "name": "Meta Tech Ventures",
       "category": "SME",
       "status": "Closed",
       "issuePrice": 77,
       "lotSize": 1600,
-      "currentGmp": 8,
+      "currentGmp": 4,
       "valuation": {
         "bookValue": 19.47,
         "postIssuePB": 3.95,
@@ -748,10 +906,11 @@
       },
       "ipoSize": "₹16.18 Cr",
       "peRatio": 11.56,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "KFin Technologies",
+      "allotmentUrl": "https://ipostatus.kfintech.com/",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -762,11 +921,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 8,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 4,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-dasra-healthcare",
+      "slug": "dasra-healthcare",
       "name": "Dasra Healthcare",
       "category": "SME",
       "status": "Closed",
@@ -779,6 +944,9 @@
         "roe": 19.3
       },
       "subscription": {
+        "qib": 3.76,
+        "nii": 2.13,
+        "retail": 2.1,
         "total": 2.12
       },
       "dates": {
@@ -789,10 +957,12 @@
       },
       "ipoSize": "₹72.75 Cr",
       "peRatio": 9.78,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/dasra-healthcare-ipo/2185/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_DASRA.zip",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -803,11 +973,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 2,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 2,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-paptech-corp",
+      "slug": "paptech-corp",
       "name": "Paptech Corp",
       "category": "SME",
       "status": "Closed",
@@ -820,6 +996,9 @@
         "roe": 10.42
       },
       "subscription": {
+        "qib": 1.06,
+        "nii": 1.97,
+        "retail": 0.33,
         "total": 1.14
       },
       "dates": {
@@ -830,10 +1009,12 @@
       },
       "ipoSize": "₹39.96 Cr",
       "peRatio": 14.18,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
-      "gmpUpdatedLabel": "18-Dec 19:32",
+      "registrarName": "MUFG Intime (Link Intime)",
+      "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "rhpUrl": "https://www.bseindia.com/downloads/ipo/Paptech_RHP&GID_151220260939.zip",
+      "gmpUpdatedLabel": "18-Dec 23:32",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -844,11 +1025,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-alps-digital-devices",
+      "slug": "alps-digital-devices",
       "name": "Alps Digital Devices",
       "category": "SME",
       "status": "Closed",
@@ -861,6 +1048,9 @@
         "roe": 40.94
       },
       "subscription": {
+        "qib": 24.72,
+        "nii": 33.96,
+        "retail": 15.15,
         "total": 21.92
       },
       "dates": {
@@ -871,10 +1061,12 @@
       },
       "ipoSize": "₹56.75 Cr",
       "peRatio": 9.28,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
-      "gmpUpdatedLabel": "18-Dec 19:37",
+      "registrarName": "Cameo Corporate Services",
+      "allotmentUrl": "https://ipo.cameoindia.com/",
+      "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_ADD.zip",
+      "gmpUpdatedLabel": "18-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -885,11 +1077,17 @@
           "timestamp": "2026-12-18T14:08:37.559Z",
           "gmp": 2,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
+          "gmp": 2,
+          "source": "scraper"
         }
       ]
     },
     {
       "id": "live-sobo-films-holdings",
+      "slug": "sobo-films-holdings",
       "name": "Sobo Films Holdings",
       "category": "SME",
       "status": "Closed",
@@ -912,10 +1110,11 @@
       },
       "ipoSize": "₹27.80 Cr",
       "peRatio": 32.4,
-      "chittorgarhUrl": "https://www.chittorgarh.com/ipo/sobo-films-holdings-ipo/2717/",
+      "registrarName": "Bigshare Services",
+      "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "gmpUpdatedLabel": "18-Dec 5:55",
       "source": "scraper",
-      "lastUpdated": "2026-12-18T14:21:59.782Z",
+      "lastUpdated": "2026-12-18T20:36:13.552Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -924,6 +1123,11 @@
         },
         {
           "timestamp": "2026-12-18T14:08:37.559Z",
+          "gmp": 1,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-18T20:36:13.552Z",
           "gmp": 1,
           "source": "scraper"
         }

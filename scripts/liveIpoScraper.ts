@@ -4,6 +4,7 @@ import type {
   IpoCategory,
   IpoRecord,
   IpoStatus,
+  IpoSubscription,
   LiveSyncResult,
 } from '../src/types/ipo.ts';
 
@@ -21,6 +22,19 @@ const REQUEST_HEADERS = {
   Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
   'Accept-Language': 'en-IN,en;q=0.9',
 };
+
+const REGISTRAR_PATTERNS: Array<{ test: RegExp; name: string }> = [
+  { test: /mpms\.mufg\.com|linkintime\.co\.in/i, name: 'MUFG Intime (Link Intime)' },
+  { test: /kfintech\.com/i, name: 'KFin Technologies' },
+  { test: /bigshareonline\.com/i, name: 'Bigshare Services' },
+  { test: /cameoindia\.com/i, name: 'Cameo Corporate Services' },
+  { test: /skylinerta\.com/i, name: 'Skyline Financial Services' },
+  { test: /maashitla\.com/i, name: 'Maashitla Securities' },
+  { test: /purvashare\.com/i, name: 'Purva Sharegistry' },
+  { test: /integratedregistry\.in/i, name: 'Integrated Registry' },
+  { test: /beetalfinancial\.com/i, name: 'Beetal Financial' },
+  { test: /alankit\.com/i, name: 'Alankit Assignments' },
+];
 
 interface RawInvestorGainRow {
   '~id'?: number;
@@ -41,7 +55,7 @@ interface RawInvestorGainRow {
   '~gmp_percent_calc'?: string;
 }
 
-interface ChittorgarhDashboardLink {
+interface InternalDetailLink {
   name: string;
   url: string;
 }
@@ -51,6 +65,10 @@ interface EnrichedDetails {
   bookValue?: number;
   postIssuePB?: number;
   roe?: number;
+  registrarName?: string;
+  allotmentUrl?: string;
+  rhpUrl?: string;
+  subscription?: IpoSubscription;
 }
 
 function normalizeName(name: string): string {
@@ -60,7 +78,7 @@ function normalizeName(name: string): string {
     .replace(/[^a-z0-9]/g, '');
 }
 
-function slugifyId(name: string): string {
+function slugify(name: string): string {
   return name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -126,10 +144,10 @@ function parseInvestorGainRows(html: string): RawInvestorGainRow[] {
   return [];
 }
 
-function parseChittorgarhLinks(
+function parseDashboardLinks(
   htmlList: string[],
-): Map<string, ChittorgarhDashboardLink> {
-  const map = new Map<string, ChittorgarhDashboardLink>();
+): Map<string, InternalDetailLink> {
+  const map = new Map<string, InternalDetailLink>();
   for (const html of htmlList) {
     const $ = cheerio.load(html);
     $('table')
@@ -152,10 +170,9 @@ function parseChittorgarhLinks(
 
 async function fetchSingleEnrichment(
   igPath?: string,
-  cgUrl?: string,
+  detailPageUrl?: string,
 ): Promise<EnrichedDetails> {
   const result: EnrichedDetails = {};
-
   const tasks: Promise<void>[] = [];
 
   if (igPath) {
@@ -184,14 +201,42 @@ async function fetchSingleEnrichment(
     );
   }
 
-  if (cgUrl) {
+  if (detailPageUrl) {
     tasks.push(
       axios
-        .get<string>(cgUrl, { headers: REQUEST_HEADERS, timeout: 8_000 })
+        .get<string>(detailPageUrl, { headers: REQUEST_HEADERS, timeout: 8_000 })
         .then((res) => {
           const $ = cheerio.load(res.data);
+
+          // 1. Extract Registrar & Official RHP/DRHP links
+          $('a').each((_i, a) => {
+            const href = $(a).attr('href')?.trim() ?? '';
+            const text = $(a).text().trim();
+            if (!href) return;
+
+            if (!result.allotmentUrl) {
+              for (const reg of REGISTRAR_PATTERNS) {
+                if (reg.test.test(href)) {
+                  result.registrarName = reg.name;
+                  result.allotmentUrl = href;
+                  break;
+                }
+              }
+            }
+
+            if (
+              !result.rhpUrl &&
+              /(bseindia|nseindia|sebi\.gov\.in)/i.test(href) &&
+              /(rhp|drhp|prospectus|offer)/i.test(text + href)
+            ) {
+              result.rhpUrl = href;
+            }
+          });
+
+          // 2. Extract KPIs (ROE, NAV, P/B) & Live Subscription Breakup (QIB, NII, Retail, Total)
           $('table').each((_i, tbl) => {
             const tableText = $(tbl).text();
+
             if (
               tableText.includes('KPI') &&
               (tableText.includes('ROE') ||
@@ -219,10 +264,52 @@ async function fetchSingleEnrichment(
                   }
                 });
             }
+
+            if (
+              /Subscription/i.test(tableText) &&
+              /QIB/i.test(tableText) &&
+              /Shares Offered/i.test(tableText)
+            ) {
+              const sub: IpoSubscription = {};
+              $(tbl)
+                .find('tbody tr')
+                .each((_r, tr) => {
+                  const cells = $(tr)
+                    .find('td,th')
+                    .map((_c, cell) => $(cell).text().trim())
+                    .get();
+                  if (cells.length < 2) return;
+                  const cat = cells[0].toLowerCase();
+                  const mult = parseNumber(cells[1]);
+                  if (mult === undefined) return;
+
+                  if (cat.startsWith('qib')) {
+                    sub.qib = mult;
+                  } else if (cat.startsWith('nii')) {
+                    sub.nii = mult;
+                  } else if (
+                    cat.includes('retail') ||
+                    cat.includes('individual')
+                  ) {
+                    sub.retail = mult;
+                  } else if (cat.startsWith('total')) {
+                    sub.total = mult;
+                  }
+                });
+
+              if (
+                sub.qib !== undefined ||
+                sub.nii !== undefined ||
+                sub.retail !== undefined ||
+                sub.total !== undefined
+              ) {
+                result.subscription = sub;
+              }
+            }
           });
         })
         .catch(() => {
-          // Graceful fallback without KPI enrichment
+          // Graceful fallback without detail enrichment
         }),
     );
   }
@@ -246,8 +333,8 @@ async function runInBatches<T, R>(
 }
 
 /**
- * Fetches live Upcoming, Open, and Closed IPOs + GMP from Chittorgarh & InvestorGain,
- * enriches KPI fundamentals, preserves manual user records/history, and removes Listed IPOs.
+ * Fetches live Upcoming, Open, and Closed IPOs + GMP + Registrar allotment links,
+ * enriches KPI & subscription fundamentals, preserves manual records, and purges Listed IPOs.
  */
 export async function syncLiveIposFromSources(
   existingRecords: IpoRecord[] = [],
@@ -277,11 +364,11 @@ export async function syncLiveIposFromSources(
   const rawRows = parseInvestorGainRows(igRes.data);
   if (rawRows.length === 0) {
     throw new Error(
-      'Unable to parse live IPO table from source. Existing records preserved.',
+      'Unable to parse live IPO feed. Existing records preserved.',
     );
   }
 
-  const cgLinks = parseChittorgarhLinks([cgMainRes.data, cgSmeRes.data]);
+  const detailLinks = parseDashboardLinks([cgMainRes.data, cgSmeRes.data]);
   const existingById = new Map<string, IpoRecord>();
   const existingByNorm = new Map<string, IpoRecord>();
   for (const rec of existingRecords) {
@@ -297,7 +384,7 @@ export async function syncLiveIposFromSources(
     const name = (row['~ipo_name'] ?? '').trim();
     if (!name) continue;
     const status = mapStatus(row['~ipo_status1']);
-    const id = `live-${slugifyId(name)}`;
+    const id = `live-${slugify(name)}`;
     if (status === 'Listed') {
       listedNames.add(normalizeName(name));
       listedIds.add(id);
@@ -308,15 +395,8 @@ export async function syncLiveIposFromSources(
 
   const enrichments = await runInBatches(activeRows, 6, async (row) => {
     const name = (row['~ipo_name'] ?? '').trim();
-    const cgMatch = cgLinks.get(normalizeName(name));
-    const details = await fetchSingleEnrichment(
-      row['~urlrewrite_folder_name'],
-      cgMatch?.url,
-    );
-    return {
-      cgUrl: cgMatch?.url,
-      details,
-    };
+    const match = detailLinks.get(normalizeName(name));
+    return fetchSingleEnrichment(row['~urlrewrite_folder_name'], match?.url);
   });
 
   const syncedRecords: IpoRecord[] = [];
@@ -325,9 +405,10 @@ export async function syncLiveIposFromSources(
 
   for (let i = 0; i < activeRows.length; i++) {
     const row = activeRows[i];
-    const { cgUrl, details } = enrichments[i];
+    const details = enrichments[i];
     const name = (row['~ipo_name'] ?? '').trim();
-    const id = `live-${slugifyId(name)}`;
+    const slug = slugify(name);
+    const id = `live-${slug}`;
     activeIds.add(id);
 
     const status = mapStatus(row['~ipo_status1']);
@@ -340,7 +421,7 @@ export async function syncLiveIposFromSources(
         ? Math.round(((issuePrice * gmpPct) / 100) * 2) / 2
         : 0;
     const currentGmp = details.exactGmp ?? derivedGmp;
-    const totalSub = parseNumber(row.Sub);
+    const totalSub = details.subscription?.total ?? parseNumber(row.Sub);
     const peRatio = parseNumber(row['~P/E']);
     const ipoSize = row['IPO Size']
       ? decodeHtmlEntities(row['IPO Size'])
@@ -361,11 +442,26 @@ export async function syncLiveIposFromSources(
       Date.now() - new Date(lastSnap.timestamp).getTime() >= threeHoursMs;
 
     const gmpHistory = shouldAppendSnapshot
-      ? [...prevHistory, { timestamp: now, gmp: currentGmp, source: 'scraper' as const }]
+      ? [
+          ...prevHistory,
+          { timestamp: now, gmp: currentGmp, source: 'scraper' as const },
+        ]
       : prevHistory;
+
+    const mergedSubscription: IpoSubscription | undefined =
+      details.subscription || totalSub !== undefined
+        ? {
+            qib: details.subscription?.qib ?? existing?.subscription?.qib,
+            nii: details.subscription?.nii ?? existing?.subscription?.nii,
+            retail:
+              details.subscription?.retail ?? existing?.subscription?.retail,
+            total: totalSub ?? existing?.subscription?.total,
+          }
+        : existing?.subscription;
 
     syncedRecords.push({
       id,
+      slug,
       name,
       category,
       status,
@@ -379,13 +475,7 @@ export async function syncLiveIposFromSources(
         roe: details.roe ?? existing?.valuation.roe,
         gnpa: existing?.valuation.gnpa,
       },
-      subscription:
-        totalSub !== undefined
-          ? {
-              ...existing?.subscription,
-              total: totalSub,
-            }
-          : existing?.subscription,
+      subscription: mergedSubscription,
       dates: {
         openDate: row['~Srt_Open'] || existing?.dates?.openDate,
         closeDate: row['~Srt_Close'] || existing?.dates?.closeDate,
@@ -394,7 +484,9 @@ export async function syncLiveIposFromSources(
       },
       ipoSize: ipoSize && ipoSize !== '-' ? ipoSize : existing?.ipoSize,
       peRatio: peRatio ?? existing?.peRatio,
-      chittorgarhUrl: cgUrl ?? existing?.chittorgarhUrl,
+      registrarName: details.registrarName ?? existing?.registrarName,
+      allotmentUrl: details.allotmentUrl ?? existing?.allotmentUrl,
+      rhpUrl: details.rhpUrl ?? existing?.rhpUrl,
       gmpUpdatedLabel,
       source: 'scraper',
       lastUpdated: now,
@@ -402,13 +494,9 @@ export async function syncLiveIposFromSources(
     });
   }
 
-  // Keep user-created manual IPOs (except old sample seed once live IPOs exist);
-  // auto-remove any previously scraped IPO that is now Listed or rolled off the active list.
   const preservedManual: IpoRecord[] = [];
   for (const rec of existingRecords) {
-    if (rec.isSample) {
-      continue;
-    }
+    if (rec.isSample) continue;
 
     if (rec.source === 'manual') {
       if (!activeIds.has(rec.id)) {
@@ -433,7 +521,6 @@ export async function syncLiveIposFromSources(
     }
   }
 
-  // Also report newly listed names from the feed that won't be shown
   for (const row of rawRows) {
     const name = (row['~ipo_name'] ?? '').trim();
     if (name && mapStatus(row['~ipo_status1']) === 'Listed') {
@@ -443,12 +530,10 @@ export async function syncLiveIposFromSources(
     }
   }
 
-  const combined = [...syncedRecords, ...preservedManual];
-
   return {
     syncedAt: now,
     activeCount: syncedRecords.length,
     removedListedNames,
-    records: combined,
+    records: [...syncedRecords, ...preservedManual],
   };
 }
