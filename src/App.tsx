@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/Layout';
 import { IpoProvider } from '@/context/IpoContext';
@@ -26,6 +27,7 @@ export function App() {
           </Route>
         </Routes>
       </IpoProvider>
+      <Analytics />
     </BrowserRouter>
   );
 }
