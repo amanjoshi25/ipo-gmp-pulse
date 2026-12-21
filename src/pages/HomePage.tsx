@@ -1,6 +1,8 @@
 import {
   ArrowRight,
+  Award,
   Calendar,
+  Clock,
   Download,
   ExternalLink,
   Search,
@@ -11,12 +13,20 @@ import { useId, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useIpoStore } from '@/context/ipoStore';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import type { IpoCategory, IpoRecord, IpoStatus } from '@/types/ipo';
+import type {
+  IpoCategory,
+  IpoRecord,
+  IpoStatus,
+  RecentListingRecord,
+} from '@/types/ipo';
 import {
   calculateIpoMetrics,
   formatInr,
   formatPct,
   formatShortDate,
+  getTodayIstDateString,
+  getUrgencyBadge,
+  type UrgencyBadgeKind,
 } from '@/utils/calculations';
 
 type SortOption = 'default' | 'gain_desc' | 'gmp_desc' | 'sub_desc';
@@ -41,6 +51,53 @@ function statusBadgeClass(status: IpoStatus): string {
   }
 }
 
+function renderUrgencyPill(kind: UrgencyBadgeKind | null) {
+  if (!kind) return null;
+  if (kind === 'closing_today') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-rose-300 bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+        <Clock className="h-2.5 w-2.5" />
+        Closing Today · 5 PM UPI
+      </span>
+    );
+  }
+  if (kind === 'allotment_today') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+        Allotment Today
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-indigo-300 bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
+      Listing Today
+    </span>
+  );
+}
+
+function getScorecardBadge(item: RecentListingRecord): {
+  label: string;
+  cls: string;
+} {
+  const diff = item.actualGainPct - item.expectedGainPct;
+  if (Math.abs(diff) <= 5) {
+    return {
+      label: 'Aligned (±5%)',
+      cls: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    };
+  }
+  if (diff > 5) {
+    return {
+      label: 'Beat GMP',
+      cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    };
+  }
+  return {
+    label: 'Below GMP',
+    cls: 'bg-rose-50 text-rose-700 border-rose-200',
+  };
+}
+
 export function HomePage() {
   useDocumentMeta({
     title: 'IPO GMP Pulse — Live Mainboard & SME IPO GMP, Dates & Allotment',
@@ -49,7 +106,8 @@ export function HomePage() {
   });
 
   const navigate = useNavigate();
-  const { ipos, loading, syncNow, exportJson, importJsonFile } = useIpoStore();
+  const { ipos, recentListings, loading, syncNow, exportJson, importJsonFile } =
+    useIpoStore();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<IpoStatus | 'All'>('All');
@@ -58,18 +116,26 @@ export function HomePage() {
 
   const searchId = useId();
   const tableHeadingId = useId();
+  const scorecardHeadingId = useId();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const todayIst = getTodayIstDateString();
 
   const counts = useMemo(() => {
     let open = 0;
     let upcoming = 0;
     let closed = 0;
+    let closingToday = 0;
     let topGainer: { ipo: IpoRecord; gainPct: number } | null = null;
 
     for (const ipo of ipos) {
-      if (ipo.status === 'Open') open += 1;
-      else if (ipo.status === 'Upcoming') upcoming += 1;
-      else if (ipo.status === 'Closed') closed += 1;
+      if (ipo.status === 'Open') {
+        open += 1;
+        if (ipo.dates?.closeDate === todayIst) closingToday += 1;
+      } else if (ipo.status === 'Upcoming') {
+        upcoming += 1;
+      } else if (ipo.status === 'Closed') {
+        closed += 1;
+      }
 
       if (ipo.issuePrice > 0) {
         const gainPct = (ipo.currentGmp / ipo.issuePrice) * 100;
@@ -79,8 +145,8 @@ export function HomePage() {
       }
     }
 
-    return { open, upcoming, closed, topGainer };
-  }, [ipos]);
+    return { open, upcoming, closed, closingToday, topGainer };
+  }, [ipos, todayIst]);
 
   const filteredIpos = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -110,6 +176,15 @@ export function HomePage() {
     });
   }, [ipos, searchQuery, statusFilter, categoryFilter, sortBy]);
 
+  const scorecardStats = useMemo(() => {
+    if (recentListings.length === 0) return null;
+    const positiveCount = recentListings.filter((r) => r.actualGainPct > 0).length;
+    const avgGain =
+      recentListings.reduce((sum, r) => sum + r.actualGainPct, 0) /
+      recentListings.length;
+    return { positiveCount, avgGain };
+  }, [recentListings]);
+
   const handleImportChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -118,7 +193,7 @@ export function HomePage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Quick Summary Cards */}
       <section
         aria-label="IPO market snapshot"
@@ -135,8 +210,15 @@ export function HomePage() {
               : 'border-slate-200 bg-white hover:border-slate-300'
           }`}
         >
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-            Open For Bidding
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Open For Bidding
+            </span>
+            {counts.closingToday > 0 ? (
+              <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                {counts.closingToday} Closing Today
+              </span>
+            ) : null}
           </div>
           <div className="mt-1 text-2xl font-bold text-emerald-700 tabular-nums">
             {counts.open}
@@ -353,6 +435,8 @@ export function HomePage() {
                 {filteredIpos.map((ipo) => {
                   const hasPrice = ipo.issuePrice > 0;
                   const hasLot = ipo.lotSize > 0;
+                  const hasGmpQuote = ipo.currentGmp !== 0;
+                  const urgency = getUrgencyBadge(ipo, todayIst);
                   const metrics = calculateIpoMetrics(
                     ipo.issuePrice,
                     ipo.lotSize,
@@ -364,7 +448,11 @@ export function HomePage() {
                     <tr
                       key={ipo.id}
                       onClick={() => navigate(detailHref)}
-                      className="cursor-pointer transition hover:bg-indigo-50/40"
+                      className={`cursor-pointer transition ${
+                        urgency === 'closing_today'
+                          ? 'bg-rose-50/35 hover:bg-rose-50/60'
+                          : 'hover:bg-indigo-50/40'
+                      }`}
                     >
                       <th scope="row" className="px-4 py-3.5 font-normal">
                         <div className="flex flex-col gap-1">
@@ -383,6 +471,7 @@ export function HomePage() {
                             >
                               {ipo.status}
                             </span>
+                            {renderUrgencyPill(urgency)}
                             <span className="rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-600">
                               {ipo.category}
                             </span>
@@ -447,38 +536,47 @@ export function HomePage() {
                         data-label="Live GMP"
                         className="px-3 py-3.5 text-right tabular-nums"
                       >
-                        <div
-                          className={`text-base font-bold ${
-                            ipo.currentGmp > 0
-                              ? 'text-emerald-700'
-                              : ipo.currentGmp < 0
-                                ? 'text-rose-700'
-                                : 'text-slate-700'
-                          }`}
-                        >
-                          {formatInr(ipo.currentGmp, { signed: true })}
-                        </div>
-                        <div className="text-[11px] font-semibold">
-                          {hasPrice ? (
-                            <span
-                              className={
-                                metrics.expectedListingGainPct > 0
+                        {hasGmpQuote ? (
+                          <>
+                            <div
+                              className={`text-base font-bold ${
+                                ipo.currentGmp > 0
                                   ? 'text-emerald-700'
-                                  : metrics.expectedListingGainPct < 0
-                                    ? 'text-rose-700'
-                                    : 'text-slate-500'
-                              }
+                                  : 'text-rose-700'
+                              }`}
                             >
-                              {formatPct(metrics.expectedListingGainPct, {
-                                signed: true,
-                              })}
-                            </span>
-                          ) : (
-                            <span className="text-slate-400">
-                              {ipo.gmpUpdatedLabel ?? 'Live'}
-                            </span>
-                          )}
-                        </div>
+                              {formatInr(ipo.currentGmp, { signed: true })}
+                            </div>
+                            <div className="text-[11px] font-semibold">
+                              {hasPrice ? (
+                                <span
+                                  className={
+                                    metrics.expectedListingGainPct > 0
+                                      ? 'text-emerald-700'
+                                      : 'text-rose-700'
+                                  }
+                                >
+                                  {formatPct(metrics.expectedListingGainPct, {
+                                    signed: true,
+                                  })}
+                                </span>
+                              ) : (
+                                <span className="text-slate-400">
+                                  {ipo.gmpUpdatedLabel ?? 'Live'}
+                                </span>
+                              )}
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="text-sm font-semibold text-slate-500">
+                              ₹0
+                            </div>
+                            <div className="text-[11px] text-slate-400">
+                              No Quote Yet
+                            </div>
+                          </>
+                        )}
                       </td>
 
                       <td
@@ -486,30 +584,36 @@ export function HomePage() {
                         className="px-3 py-3.5 text-right tabular-nums"
                       >
                         {hasPrice ? (
-                          <>
-                            <div className="font-semibold text-slate-900">
-                              {formatInr(metrics.estimatedListingPrice, {
-                                decimals: 2,
-                              })}
-                            </div>
-                            <div
-                              className={`text-[11px] font-semibold ${
-                                metrics.estimatedProfitPerLot > 0
-                                  ? 'text-emerald-700'
-                                  : metrics.estimatedProfitPerLot < 0
-                                    ? 'text-rose-700'
-                                    : 'text-slate-500'
-                              }`}
-                            >
-                              {hasLot
-                                ? `${formatInr(metrics.estimatedProfitPerLot, {
-                                    signed: true,
-                                  })} / lot`
-                                : 'Lot TBA'}
-                            </div>
-                          </>
+                          hasGmpQuote ? (
+                            <>
+                              <div className="font-semibold text-slate-900">
+                                {formatInr(metrics.estimatedListingPrice, {
+                                  decimals: 2,
+                                })}
+                              </div>
+                              <div
+                                className={`text-[11px] font-semibold ${
+                                  metrics.estimatedProfitPerLot > 0
+                                    ? 'text-emerald-700'
+                                    : 'text-rose-700'
+                                }`}
+                              >
+                                {hasLot
+                                  ? `${formatInr(metrics.estimatedProfitPerLot, {
+                                      signed: true,
+                                    })} / lot`
+                                  : 'Lot TBA'}
+                              </div>
+                            </>
+                          ) : (
+                            <span className="text-xs text-slate-400">
+                              Awaiting Quote
+                            </span>
+                          )
                         ) : (
-                          <span className="text-xs text-slate-400">TBA</span>
+                          <span className="text-xs text-slate-400">
+                            Price TBA
+                          </span>
                         )}
                       </td>
 
@@ -597,6 +701,157 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Recent Listings Scorecard (Accuracy Proof) */}
+      {recentListings.length > 0 ? (
+        <section
+          aria-labelledby={scorecardHeadingId}
+          className="rounded-2xl border border-slate-200 bg-white shadow-xs"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <Award className="h-5 w-5" />
+              </span>
+              <div>
+                <h2
+                  id={scorecardHeadingId}
+                  className="text-base font-bold text-slate-900"
+                >
+                  Recent Listings Scorecard (Last {recentListings.length} IPOs)
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Transparency track record comparing pre-listing GMP expectations vs actual NSE/BSE listing gains.
+                </p>
+              </div>
+            </div>
+
+            {scorecardStats ? (
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-semibold text-emerald-800">
+                  {scorecardStats.positiveCount}/{recentListings.length} Positive
+                  Listings
+                </span>
+                <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 font-semibold text-slate-700 tabular-nums">
+                  Avg Listing Gain:{' '}
+                  {formatPct(scorecardStats.avgGain, { signed: true })}
+                </span>
+              </div>
+            ) : null}
+          </div>
+
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby={scorecardHeadingId}
+            className="ipo-table-wrapper"
+          >
+            <table className="ipo-table text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-4 py-3">
+                    Listed IPO
+                  </th>
+                  <th scope="col" className="px-3 py-3">
+                    Listed On
+                  </th>
+                  <th scope="col" className="px-3 py-3 text-right">
+                    Issue Price
+                  </th>
+                  <th scope="col" className="px-3 py-3 text-right">
+                    Expected GMP %
+                  </th>
+                  <th scope="col" className="px-3 py-3 text-right">
+                    Actual Listing
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-right">
+                    GMP vs Actual
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {recentListings.map((item) => {
+                  const badge = getScorecardBadge(item);
+                  return (
+                    <tr key={item.id} className="hover:bg-slate-50/70">
+                      <th scope="row" className="px-4 py-3 font-normal">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-semibold text-slate-900">
+                            {item.name}
+                          </span>
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                            {item.category}
+                          </span>
+                        </div>
+                      </th>
+                      <td
+                        data-label="Listed On"
+                        className="px-3 py-3 text-xs text-slate-600"
+                      >
+                        {formatShortDate(item.listingDate)}
+                      </td>
+                      <td
+                        data-label="Issue Price"
+                        className="px-3 py-3 text-right font-medium text-slate-900 tabular-nums"
+                      >
+                        {formatInr(item.issuePrice)}
+                      </td>
+                      <td
+                        data-label="Expected GMP %"
+                        className="px-3 py-3 text-right tabular-nums"
+                      >
+                        {item.expectedGainPct !== 0 ? (
+                          <span className="font-semibold text-slate-700">
+                            {formatInr(item.expectedGmp, { signed: true })} (
+                            {formatPct(item.expectedGainPct, {
+                              signed: true,
+                              decimals: 1,
+                            })}
+                            )
+                          </span>
+                        ) : (
+                          <span className="text-xs text-slate-400">
+                            No Quote (0%)
+                          </span>
+                        )}
+                      </td>
+                      <td
+                        data-label="Actual Listing"
+                        className="px-3 py-3 text-right tabular-nums"
+                      >
+                        <div className="font-bold text-slate-900">
+                          {formatInr(item.actualListingPrice, { decimals: 2 })}
+                        </div>
+                        <div
+                          className={`text-xs font-semibold ${
+                            item.actualGainPct > 0
+                              ? 'text-emerald-700'
+                              : item.actualGainPct < 0
+                                ? 'text-rose-700'
+                                : 'text-slate-500'
+                          }`}
+                        >
+                          {formatPct(item.actualGainPct, { signed: true })}
+                        </div>
+                      </td>
+                      <td
+                        data-label="GMP vs Actual"
+                        className="px-4 py-3 text-right"
+                      >
+                        <span
+                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge.cls}`}
+                        >
+                          {badge.label}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

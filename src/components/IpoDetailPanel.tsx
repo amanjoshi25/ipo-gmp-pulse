@@ -261,8 +261,12 @@ export function IpoDetailPanel({
           </div>
           <div className="text-xs text-slate-500 tabular-nums">
             {hasPrice
-              ? `Issue ${formatInr(ipo.issuePrice)} + GMP ${formatInr(ipo.currentGmp, { signed: true })}`
-              : `Current GMP: ${formatInr(ipo.currentGmp, { signed: true })}`}
+              ? ipo.currentGmp === 0
+                ? `Issue ${formatInr(ipo.issuePrice)} · GMP: No Quote Yet`
+                : `Issue ${formatInr(ipo.issuePrice)} + GMP ${formatInr(ipo.currentGmp, { signed: true })}`
+              : ipo.currentGmp === 0
+                ? 'GMP: No Quote Yet'
+                : `Current GMP: ${formatInr(ipo.currentGmp, { signed: true })}`}
           </div>
         </div>
 

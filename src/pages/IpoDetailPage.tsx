@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, FileText, Trash2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Clock, FileText, Trash2 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { IpoDetailPanel } from '@/components/IpoDetailPanel';
 import { useIpoStore } from '@/context/ipoStore';
@@ -8,6 +8,7 @@ import {
   formatInr,
   formatPct,
   formatShortDate,
+  getUrgencyBadge,
 } from '@/utils/calculations';
 
 export function IpoDetailPage() {
@@ -67,6 +68,7 @@ export function IpoDetailPage() {
     ipo.lotSize,
     ipo.currentGmp,
   );
+  const urgency = getUrgencyBadge(ipo);
   const timelineSteps = [
     { label: 'IPO Open', date: ipo.dates?.openDate, done: ipo.status !== 'Upcoming' },
     { label: 'IPO Close', date: ipo.dates?.closeDate, done: ipo.status === 'Closed' || ipo.status === 'Listed' },
@@ -91,16 +93,33 @@ export function IpoDetailPage() {
           All Active IPOs
         </Link>
 
-        {ipo.source === 'manual' ? (
-          <button
-            type="button"
-            onClick={() => void handleDelete()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-            Remove Custom IPO
-          </button>
-        ) : null}
+        <div className="flex items-center gap-2">
+          {urgency === 'closing_today' ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">
+              <Clock className="h-3.5 w-3.5" />
+              Closing Today · UPI Cut-off 5:00 PM
+            </span>
+          ) : urgency === 'allotment_today' ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+              Allotment Expected Today
+            </span>
+          ) : urgency === 'listing_today' ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-300 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+              Listing Today
+            </span>
+          ) : null}
+
+          {ipo.source === 'manual' ? (
+            <button
+              type="button"
+              onClick={() => void handleDelete()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Remove Custom IPO
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {/* Visual Timeline Progress */}

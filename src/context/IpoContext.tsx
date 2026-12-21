@@ -13,18 +13,23 @@ import {
   type IpoContextValue,
 } from '@/context/ipoStore';
 import {
+  fetchCachedRecentListings,
   getIstScheduleInfo,
+  getSavedRecentListings,
   getSavedSyncMeta,
   syncRepositoryWithLiveFeed,
 } from '@/services/liveSync';
 import { getIpoRepository, getStorageMode } from '@/services/storage';
-import type { IpoRecord } from '@/types/ipo';
+import type { IpoRecord, RecentListingRecord } from '@/types/ipo';
 
 export function IpoProvider({ children }: { children: ReactNode }) {
   const repo = useMemo(() => getIpoRepository(), []);
   const storageMode = useMemo(() => getStorageMode(), []);
 
   const [ipos, setIpos] = useState<IpoRecord[]>([]);
+  const [recentListings, setRecentListings] = useState<RecentListingRecord[]>(
+    () => getSavedRecentListings(),
+  );
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
   const [lastSyncAt, setLastSyncAt] = useState<string | null>(
@@ -54,6 +59,7 @@ export function IpoProvider({ children }: { children: ReactNode }) {
   const reload = useCallback(async () => {
     const data = await repo.getAll();
     setIpos(data);
+    setRecentListings(getSavedRecentListings());
   }, [repo]);
 
   const runLiveSync = useCallback(
@@ -63,6 +69,9 @@ export function IpoProvider({ children }: { children: ReactNode }) {
         const outcome = await syncRepositoryWithLiveFeed(repo, { force });
         if (!outcome.skipped && outcome.result) {
           await reload();
+          if (outcome.result.recentListings) {
+            setRecentListings(outcome.result.recentListings);
+          }
           setLastSyncAt(outcome.result.syncedAt);
           setNextSlotLabel(getIstScheduleInfo().nextSlotLabel);
           showNotice(
@@ -92,14 +101,25 @@ export function IpoProvider({ children }: { children: ReactNode }) {
         return syncRepositoryWithLiveFeed(repo, { force: false });
       })
       .then((outcome) => {
-        if (!active || !outcome || outcome.skipped || !outcome.result) return;
-        setLastSyncAt(outcome.result.syncedAt);
-        setNextSlotLabel(getIstScheduleInfo().nextSlotLabel);
-        showNotice(
-          'success',
-          `Loaded ${outcome.result.activeCount} live IPOs · Auto-removed ${outcome.result.removedListedNames.length} Listed IPOs.`,
-        );
-        return reload();
+        if (!active) return;
+        if (outcome && !outcome.skipped && outcome.result) {
+          setLastSyncAt(outcome.result.syncedAt);
+          setNextSlotLabel(getIstScheduleInfo().nextSlotLabel);
+          if (outcome.result.recentListings) {
+            setRecentListings(outcome.result.recentListings);
+          }
+          showNotice(
+            'success',
+            `Loaded ${outcome.result.activeCount} live IPOs · Auto-removed ${outcome.result.removedListedNames.length} Listed IPOs.`,
+          );
+          return reload();
+        }
+        if (getSavedRecentListings().length === 0) {
+          return fetchCachedRecentListings().then((list) => {
+            if (active && list.length > 0) setRecentListings(list);
+          });
+        }
+        return undefined;
       })
       .catch(() => {
         if (active) setLoading(false);
@@ -188,6 +208,7 @@ export function IpoProvider({ children }: { children: ReactNode }) {
   const value: IpoContextValue = useMemo(
     () => ({
       ipos,
+      recentListings,
       loading,
       syncing,
       lastSyncAt,
@@ -213,6 +234,7 @@ export function IpoProvider({ children }: { children: ReactNode }) {
     }),
     [
       ipos,
+      recentListings,
       loading,
       syncing,
       lastSyncAt,

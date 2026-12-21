@@ -69,13 +69,19 @@ function liveIpoSyncPlugin(): Plugin {
           }
 
           const mod = await server.ssrLoadModule('/scripts/liveIpoScraper.ts');
+          const seoMod = await server.ssrLoadModule('/scripts/seoAssets.ts');
           const syncFn = mod.syncLiveIposFromSources as (
             existing: IpoRecord[],
           ) => Promise<LiveSyncResult>;
+          const writeSeo = seoMod.writeSeoFiles as (
+            publicDir: string,
+            records: IpoRecord[],
+          ) => Promise<void>;
           const result = await syncFn(existingRecords);
 
           await mkdir(path.dirname(CACHE_PATH), { recursive: true });
           await writeFile(CACHE_PATH, JSON.stringify(result, null, 2), 'utf8');
+          await writeSeo(path.resolve(PROJECT_ROOT, 'public'), result.records);
 
           res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify(result));

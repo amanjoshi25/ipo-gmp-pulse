@@ -2,7 +2,7 @@ import { CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useIpoStore } from '@/context/ipoStore';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import { formatInr, formatShortDate } from '@/utils/calculations';
+import { formatInr, formatShortDate, getTodayIstDateString } from '@/utils/calculations';
 
 const MAJOR_REGISTRARS = [
   {
@@ -48,6 +48,7 @@ export function AllotmentPage() {
 
   const awaitingAllotment = ipos.filter((i) => i.status === 'Closed');
   const openSoon = ipos.filter((i) => i.status === 'Open');
+  const todayIst = getTodayIstDateString();
 
   return (
     <div className="space-y-6">
@@ -95,9 +96,16 @@ export function AllotmentPage() {
                     >
                       {ipo.name}
                     </Link>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
-                      {ipo.category}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {ipo.dates?.allotmentDate === todayIst ? (
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                          Allotment Today
+                        </span>
+                      ) : null}
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                        {ipo.category}
+                      </span>
+                    </div>
                   </div>
 
                   <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
