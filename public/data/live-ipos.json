@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-24T11:49:43.227Z",
+  "syncedAt": "2026-12-24T19:06:00.642Z",
   "activeCount": 15,
   "removedListedNames": [
     "Appl Containers",
@@ -53,9 +53,9 @@
       "peRatio": 9.45,
       "registrarName": "Integrated Registry",
       "allotmentUrl": "https://www.integratedregistry.in/RegistrarsToSTA.aspx?OD=1",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-21T06:48:08.551Z",
@@ -96,6 +96,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 50,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 50,
+          "source": "scraper"
         }
       ]
     },
@@ -123,9 +128,9 @@
       "peRatio": 33.8,
       "registrarName": "Bigshare Services",
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -201,6 +206,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 14,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 14,
+          "source": "scraper"
         }
       ]
     },
@@ -212,7 +222,7 @@
       "status": "Upcoming",
       "issuePrice": 106,
       "lotSize": 141,
-      "currentGmp": 0,
+      "currentGmp": 6,
       "valuation": {
         "bookValue": 9.62,
         "postIssuePB": 11.02,
@@ -229,9 +239,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-rhp_106412.html",
-      "gmpUpdatedLabel": "24-Dec 15:57",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-22T11:57:33.652Z",
@@ -256,6 +266,11 @@
         {
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 0,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 6,
           "source": "scraper"
         }
       ]
@@ -284,9 +299,9 @@
       "peRatio": 14.81,
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-      "gmpUpdatedLabel": "24-Dec 15:54",
+      "gmpUpdatedLabel": "24-Dec 22:56",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-22T11:57:33.652Z",
@@ -310,6 +325,11 @@
         },
         {
           "timestamp": "2026-12-24T11:49:43.227Z",
+          "gmp": 0,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
           "gmp": 0,
           "source": "scraper"
         }
@@ -337,9 +357,9 @@
       },
       "ipoSize": "₹17.49 Cr",
       "peRatio": 11.43,
-      "gmpUpdatedLabel": "24-Dec 15:57",
+      "gmpUpdatedLabel": "24-Dec 22:31",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-23T11:44:16.878Z",
@@ -355,6 +375,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
@@ -363,20 +388,20 @@
       "slug": "supreet-chemicals",
       "name": "Supreet Chemicals",
       "category": "Mainboard",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 142,
       "lotSize": 105,
-      "currentGmp": 3.5,
+      "currentGmp": 7,
       "valuation": {
         "bookValue": 50.28,
         "postIssuePB": 2.82,
         "roe": 8.23
       },
       "subscription": {
-        "qib": 28.91,
-        "nii": 124.22,
-        "retail": 16.85,
-        "total": 43.3
+        "qib": 29.01,
+        "nii": 125.59,
+        "retail": 20.07,
+        "total": 45.24
       },
       "dates": {
         "openDate": "2026-12-22",
@@ -389,9 +414,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-rhp_106294.html",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -467,6 +492,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 3.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 7,
+          "source": "scraper"
         }
       ]
     },
@@ -475,7 +505,7 @@
       "slug": "maharaja-polyfab",
       "name": "Maharaja Polyfab",
       "category": "SME",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 84,
       "lotSize": 1600,
       "currentGmp": 0,
@@ -485,7 +515,7 @@
         "roe": 27.25
       },
       "subscription": {
-        "total": 1.3
+        "total": 1.32
       },
       "dates": {
         "openDate": "2026-12-22",
@@ -497,9 +527,9 @@
       "peRatio": 11.28,
       "registrarName": "Purva Sharegistry",
       "allotmentUrl": "https://www.purvashare.com/investor-service/ipo-query",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 22:54",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -575,6 +605,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
@@ -583,7 +618,7 @@
       "slug": "krishna-buildspace",
       "name": "Krishna Buildspace",
       "category": "Mainboard",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 136,
       "lotSize": 110,
       "currentGmp": 2,
@@ -594,9 +629,9 @@
       },
       "subscription": {
         "qib": 1.9,
-        "nii": 9.86,
-        "retail": 6.66,
-        "total": 5.99
+        "nii": 10.03,
+        "retail": 7.65,
+        "total": 6.52
       },
       "dates": {
         "openDate": "2026-12-22",
@@ -609,9 +644,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/krishna-buildspace-limited-rhp_106295.html",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -687,6 +722,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 2,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 2,
+          "source": "scraper"
         }
       ]
     },
@@ -695,7 +735,7 @@
       "slug": "sagar-defence-engineering",
       "name": "Sagar Defence Engineering",
       "category": "Mainboard",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 98,
       "lotSize": 153,
       "currentGmp": 0.5,
@@ -705,10 +745,10 @@
         "roe": 18.42
       },
       "subscription": {
-        "qib": 1.46,
-        "nii": 1.72,
-        "retail": 2.6,
-        "total": 1.74
+        "qib": 1.47,
+        "nii": 1.82,
+        "retail": 2.98,
+        "total": 1.84
       },
       "dates": {
         "openDate": "2026-12-22",
@@ -721,9 +761,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sagar-defence-engineering-limite-rhp_106311.html",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -804,6 +844,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 0.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 0.5,
+          "source": "scraper"
         }
       ]
     },
@@ -838,9 +883,9 @@
       "registrarName": "Skyline Financial Services",
       "allotmentUrl": "https://www.skylinerta.com/ipo.php",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/eco-fuel-systems-india-limited_106343.html",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -916,6 +961,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 12,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 12,
+          "source": "scraper"
         }
       ]
     },
@@ -950,9 +1000,9 @@
       "registrarName": "Bigshare Services",
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "rhpUrl": "https://www.bseindia.com/downloads/ipo/RHP&GIDNeptune_181220261305.zip",
-      "gmpUpdatedLabel": "24-Dec 15:53",
+      "gmpUpdatedLabel": "24-Dec 23:00",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -1026,6 +1076,11 @@
         },
         {
           "timestamp": "2026-12-24T11:49:43.227Z",
+          "gmp": 0,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
           "gmp": 0,
           "source": "scraper"
         }
@@ -1062,9 +1117,9 @@
       "registrarName": "Bigshare Services",
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "rhpUrl": "https://www.bseindia.com/downloads/ipo/RHPANDGID_171220262003.zip",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -1138,6 +1193,11 @@
         },
         {
           "timestamp": "2026-12-24T11:49:43.227Z",
+          "gmp": 0,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
           "gmp": 0,
           "source": "scraper"
         }
@@ -1168,9 +1228,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_NDRINVIT.zip",
-      "gmpUpdatedLabel": "24-Dec 15:56",
+      "gmpUpdatedLabel": "24-Dec 22:58",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -1246,6 +1306,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
@@ -1257,7 +1322,7 @@
       "status": "Closed",
       "issuePrice": 539,
       "lotSize": 27,
-      "currentGmp": 256,
+      "currentGmp": 258,
       "valuation": {
         "bookValue": 39.77,
         "postIssuePB": 13.55,
@@ -1280,9 +1345,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/anjali-labtech-limited-rhp_106285.html",
-      "gmpUpdatedLabel": "24-Dec 16:02",
+      "gmpUpdatedLabel": "24-Dec 23:02",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -1358,6 +1423,11 @@
           "timestamp": "2026-12-24T11:49:43.227Z",
           "gmp": 256,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
+          "gmp": 258,
+          "source": "scraper"
         }
       ]
     },
@@ -1390,7 +1460,7 @@
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "gmpUpdatedLabel": "24-Dec 5:55",
       "source": "scraper",
-      "lastUpdated": "2026-12-24T11:49:43.227Z",
+      "lastUpdated": "2026-12-24T19:06:00.642Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -1464,6 +1534,11 @@
         },
         {
           "timestamp": "2026-12-24T11:49:43.227Z",
+          "gmp": 1,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-24T19:06:00.642Z",
           "gmp": 1,
           "source": "scraper"
         }
