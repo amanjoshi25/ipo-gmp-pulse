@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T12:08:08.496Z",
+  "syncedAt": "2026-12-30T23:46:15.303Z",
   "activeCount": 6,
   "removedListedNames": [
     "Supreet Chemicals",
@@ -43,20 +43,20 @@
       "slug": "conceptia-technologies",
       "name": "Conceptia Technologies",
       "category": "SME",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 81,
       "lotSize": 1600,
-      "currentGmp": 45,
+      "currentGmp": 52,
       "valuation": {
         "bookValue": 31.81,
         "postIssuePB": 2.55,
         "roe": 5
       },
       "subscription": {
-        "qib": 165.38,
-        "nii": 1817.27,
-        "retail": 961.9,
-        "total": 920.23
+        "qib": 239.27,
+        "nii": 1996.78,
+        "retail": 1077.1,
+        "total": 1037.57
       },
       "dates": {
         "openDate": "2026-12-28",
@@ -69,9 +69,9 @@
       "registrarName": "Integrated Registry",
       "allotmentUrl": "https://www.integratedregistry.in/RegistrarsToSTA.aspx?OD=1",
       "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_CONCEPTIA.zip",
-      "gmpUpdatedLabel": "30-Dec 16:37",
+      "gmpUpdatedLabel": "30-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-30T12:08:08.496Z",
+      "lastUpdated": "2026-12-30T23:46:15.303Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-21T06:48:08.551Z",
@@ -162,6 +162,11 @@
           "timestamp": "2026-12-30T12:08:08.496Z",
           "gmp": 45,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-30T23:46:15.303Z",
+          "gmp": 52,
+          "source": "scraper"
         }
       ]
     },
@@ -170,20 +175,20 @@
       "slug": "oswal-cables",
       "name": "Oswal Cables",
       "category": "Mainboard",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 106,
       "lotSize": 141,
-      "currentGmp": 0.5,
+      "currentGmp": 1,
       "valuation": {
         "bookValue": 9.62,
         "postIssuePB": 11.02,
         "roe": 24.33
       },
       "subscription": {
-        "qib": 1.36,
-        "nii": 13.42,
-        "retail": 4.35,
-        "total": 5.44
+        "qib": 1.46,
+        "nii": 14.59,
+        "retail": 5.09,
+        "total": 6.09
       },
       "dates": {
         "openDate": "2026-12-28",
@@ -196,9 +201,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-rhp_106412.html",
-      "gmpUpdatedLabel": "30-Dec 16:37",
+      "gmpUpdatedLabel": "30-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-30T12:08:08.496Z",
+      "lastUpdated": "2026-12-30T23:46:15.303Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-22T11:57:33.652Z",
@@ -274,6 +279,11 @@
           "timestamp": "2026-12-30T12:08:08.496Z",
           "gmp": 0.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-30T23:46:15.303Z",
+          "gmp": 1,
+          "source": "scraper"
         }
       ]
     },
@@ -282,7 +292,7 @@
       "slug": "transline-technologies",
       "name": "Transline Technologies",
       "category": "Mainboard",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 265,
       "lotSize": 56,
       "currentGmp": 1.5,
@@ -292,10 +302,10 @@
         "roe": 36.86
       },
       "subscription": {
-        "qib": 1.42,
-        "nii": 31.67,
-        "retail": 6.24,
-        "total": 10.31
+        "qib": 1.64,
+        "nii": 36.42,
+        "retail": 7.85,
+        "total": 12.2
       },
       "dates": {
         "openDate": "2026-12-28",
@@ -308,9 +318,9 @@
       "registrarName": "Bigshare Services",
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_TRANSLINE.zip",
-      "gmpUpdatedLabel": "30-Dec 16:37",
+      "gmpUpdatedLabel": "30-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-30T12:08:08.496Z",
+      "lastUpdated": "2026-12-30T23:46:15.303Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -436,6 +446,11 @@
           "timestamp": "2026-12-30T12:08:08.496Z",
           "gmp": 1.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-30T23:46:15.303Z",
+          "gmp": 1.5,
+          "source": "scraper"
         }
       ]
     },
@@ -444,7 +459,7 @@
       "slug": "shriram-food-industry",
       "name": "Shriram Food Industry",
       "category": "Mainboard",
-      "status": "Open",
+      "status": "Closed",
       "issuePrice": 57,
       "lotSize": 260,
       "currentGmp": 0,
@@ -455,9 +470,9 @@
       },
       "subscription": {
         "qib": 23.03,
-        "nii": 24.64,
-        "retail": 6.88,
-        "total": 12.18
+        "nii": 24.68,
+        "retail": 7.36,
+        "total": 12.53
       },
       "dates": {
         "openDate": "2026-12-28",
@@ -470,9 +485,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/shriram-food-industry-limited-red-herring-prospectus_106436.html",
-      "gmpUpdatedLabel": "30-Dec 16:37",
+      "gmpUpdatedLabel": "30-Dec 23:37",
       "source": "scraper",
-      "lastUpdated": "2026-12-30T12:08:08.496Z",
+      "lastUpdated": "2026-12-30T23:46:15.303Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-22T11:57:33.652Z",
@@ -548,6 +563,11 @@
           "timestamp": "2026-12-30T12:08:08.496Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-30T23:46:15.303Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
@@ -580,7 +600,7 @@
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "gmpUpdatedLabel": "30-Dec 5:55",
       "source": "scraper",
-      "lastUpdated": "2026-12-30T12:08:08.496Z",
+      "lastUpdated": "2026-12-30T23:46:15.303Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -704,6 +724,11 @@
         },
         {
           "timestamp": "2026-12-30T12:08:08.496Z",
+          "gmp": 1,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-30T23:46:15.303Z",
           "gmp": 1,
           "source": "scraper"
         }
@@ -734,9 +759,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_NDRINVIT.zip",
-      "gmpUpdatedLabel": "30-Dec 16:33",
+      "gmpUpdatedLabel": "30-Dec 23:28",
       "source": "scraper",
-      "lastUpdated": "2026-12-30T12:08:08.496Z",
+      "lastUpdated": "2026-12-30T23:46:15.303Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -860,6 +885,11 @@
         },
         {
           "timestamp": "2026-12-30T12:08:08.496Z",
+          "gmp": 0,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2026-12-30T23:46:15.303Z",
           "gmp": 0,
           "source": "scraper"
         }
