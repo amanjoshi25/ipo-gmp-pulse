@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-01T13:04:04.610Z",
+  "syncedAt": "2027-01-02T11:41:15.108Z",
   "activeCount": 7,
   "removedListedNames": [
     "Supreet Chemicals",
@@ -55,9 +55,9 @@
       },
       "ipoSize": "₹42.05 Cr",
       "peRatio": 22.4,
-      "gmpUpdatedLabel": "1-Jan 16:55",
+      "gmpUpdatedLabel": "2-Jan 15:33",
       "source": "scraper",
-      "lastUpdated": "2027-01-01T13:04:04.610Z",
+      "lastUpdated": "2027-01-02T11:41:15.108Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-31T12:37:37.743Z",
@@ -66,6 +66,11 @@
         },
         {
           "timestamp": "2027-01-01T13:04:04.610Z",
+          "gmp": 0,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2027-01-02T11:41:15.108Z",
           "gmp": 0,
           "source": "scraper"
         }
@@ -102,9 +107,9 @@
       "registrarName": "Integrated Registry",
       "allotmentUrl": "https://www.integratedregistry.in/RegistrarsToSTA.aspx?OD=1",
       "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_CONCEPTIA.zip",
-      "gmpUpdatedLabel": "1-Jan 17:02",
+      "gmpUpdatedLabel": "2-Jan 15:37",
       "source": "scraper",
-      "lastUpdated": "2027-01-01T13:04:04.610Z",
+      "lastUpdated": "2027-01-02T11:41:15.108Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-21T06:48:08.551Z",
@@ -210,6 +215,11 @@
           "timestamp": "2027-01-01T13:04:04.610Z",
           "gmp": 52,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2027-01-02T11:41:15.108Z",
+          "gmp": 52,
+          "source": "scraper"
         }
       ]
     },
@@ -244,9 +254,9 @@
       "registrarName": "Bigshare Services",
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
       "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_TRANSLINE.zip",
-      "gmpUpdatedLabel": "1-Jan 17:02",
+      "gmpUpdatedLabel": "2-Jan 15:37",
       "source": "scraper",
-      "lastUpdated": "2027-01-01T13:04:04.610Z",
+      "lastUpdated": "2027-01-02T11:41:15.108Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -387,6 +397,11 @@
           "timestamp": "2027-01-01T13:04:04.610Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2027-01-02T11:41:15.108Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
@@ -421,9 +436,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-rhp_106412.html",
-      "gmpUpdatedLabel": "1-Jan 17:02",
+      "gmpUpdatedLabel": "2-Jan 15:37",
       "source": "scraper",
-      "lastUpdated": "2027-01-01T13:04:04.610Z",
+      "lastUpdated": "2027-01-02T11:41:15.108Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-22T11:57:33.652Z",
@@ -514,6 +529,11 @@
           "timestamp": "2027-01-01T13:04:04.610Z",
           "gmp": 2.5,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2027-01-02T11:41:15.108Z",
+          "gmp": 2.5,
+          "source": "scraper"
         }
       ]
     },
@@ -548,9 +568,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://www.sebi.gov.in/filings/public-issues/dec-2026/shriram-food-industry-limited-red-herring-prospectus_106436.html",
-      "gmpUpdatedLabel": "1-Jan 17:02",
+      "gmpUpdatedLabel": "2-Jan 15:37",
       "source": "scraper",
-      "lastUpdated": "2027-01-01T13:04:04.610Z",
+      "lastUpdated": "2027-01-02T11:41:15.108Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-22T11:57:33.652Z",
@@ -641,6 +661,11 @@
           "timestamp": "2027-01-01T13:04:04.610Z",
           "gmp": 0,
           "source": "scraper"
+        },
+        {
+          "timestamp": "2027-01-02T11:41:15.108Z",
+          "gmp": 0,
+          "source": "scraper"
         }
       ]
     },
@@ -669,9 +694,9 @@
       "registrarName": "MUFG Intime (Link Intime)",
       "allotmentUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
       "rhpUrl": "https://nsearchives.nseindia.com/content/ipo/RHP_NDRINVIT.zip",
-      "gmpUpdatedLabel": "1-Jan 5:55",
+      "gmpUpdatedLabel": "2-Jan 5:55",
       "source": "scraper",
-      "lastUpdated": "2027-01-01T13:04:04.610Z",
+      "lastUpdated": "2027-01-02T11:41:15.108Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -810,6 +835,11 @@
         },
         {
           "timestamp": "2027-01-01T13:04:04.610Z",
+          "gmp": 0,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2027-01-02T11:41:15.108Z",
           "gmp": 0,
           "source": "scraper"
         }
@@ -842,9 +872,9 @@
       "peRatio": 32.4,
       "registrarName": "Bigshare Services",
       "allotmentUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-      "gmpUpdatedLabel": "1-Jan 5:55",
+      "gmpUpdatedLabel": "2-Jan 5:55",
       "source": "scraper",
-      "lastUpdated": "2027-01-01T13:04:04.610Z",
+      "lastUpdated": "2027-01-02T11:41:15.108Z",
       "gmpHistory": [
         {
           "timestamp": "2026-12-18T08:58:38.516Z",
@@ -983,6 +1013,11 @@
         },
         {
           "timestamp": "2027-01-01T13:04:04.610Z",
+          "gmp": 1,
+          "source": "scraper"
+        },
+        {
+          "timestamp": "2027-01-02T11:41:15.108Z",
           "gmp": 1,
           "source": "scraper"
         }
